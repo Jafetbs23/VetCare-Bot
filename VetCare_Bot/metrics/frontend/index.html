@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VetCare AI – Asistente Virtual Veterinario</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Aviso ético permanente (RNF-08) -->
+  <div class="ethical-banner" role="region" aria-label="Aviso importante sobre inteligencia artificial">
+    <strong>Aviso de Transparencia:</strong> VetCare AI es un sistema automatizado académico.
+    <strong>No diagnostica, no receta medicamentos ni sustituye a un médico veterinario.</strong>
+    Evite ingresar datos personales (nombres, teléfonos o cédulas).
+  </div>
+
+  <div class="app-layout">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">VC</span>
+        <div>
+          <h1>VetCare AI</h1>
+          <p class="subtitle">Orientación Institucional • San José, Costa Rica</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="status-indicator" class="status-pill" aria-live="polite">Conectando...</span>
+        <button type="button" id="btn-reset" class="btn-secondary" aria-label="Reiniciar conversación actual">
+          Reiniciar chat
+        </button>
+      </div>
+    </header>
+
+    <main class="chat-container">
+      <!-- Preguntas sugeridas para accesibilidad e inclusión digital -->
+      <section class="suggestions-bar" aria-label="Preguntas frecuentes sugeridas">
+        <span class="suggestions-label">Consultas rápidas:</span>
+        <div class="suggestions-list">
+          <button type="button" class="chip" data-query="¿Qué servicios veterinarios ofrece VetCare?">Servicios</button>
+          <button type="button" class="chip" data-query="¿Cómo puedo solicitar o reprogramar una cita?">Citas</button>
+          <button type="button" class="chip" data-query="¿Cuál es el horario de atención y ubicación?">Horarios y ubicación</button>
+          <button type="button" class="chip" data-query="¿Mi mascota debe ir en ayunas para un examen?">Preparación de exámenes</button>
+          <button type="button" class="chip" data-query="¿Cuánto cuesta una consulta y aceptan tarjeta?">Tarifas y pagos</button>
+        </div>
+      </section>
+
+      <!-- Área de mensajes con aria-live para lectores de pantalla (RNF-04) -->
+      <section
+        id="chat-messages"
+        class="chat-messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Historial de conversación"
+      >
+        <article class="message bot-message">
+          <div class="message-meta">VetCare AI • Asistente Virtual</div>
+          <div class="message-body">
+            Hola. Soy el asistente virtual de <strong>VetCare Clínica Veterinaria</strong>.
+            Puedo brindarle información institucional sobre servicios, vacunación preventiva, preparación general para exámenes y gestión de citas. ¿En qué puedo orientarle hoy?
+          </div>
+        </article>
+      </section>
+
+      <!-- Indicador de carga accesible -->
+      <div id="loading-indicator" class="loading-bar hidden" role="status" aria-live="assertive">
+        Analizando consulta en la base documental...
+      </div>
+
+      <!-- Formulario de entrada -->
+      <form id="chat-form" class="chat-input-area" aria-label="Enviar consulta al asistente">
+        <label for="user-input" class="sr-only">Escriba su consulta veterinaria institucional</label>
+        <input
+          type="text"
+          id="user-input"
+          name="message"
+          placeholder="Escriba su consulta aquí (ej. ¿Qué servicios ofrecen?)..."
+          maxlength="600"
+          required
+          autocomplete="off"
+        />
+        <button type="submit" id="btn-send" class="btn-primary">Enviar</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
